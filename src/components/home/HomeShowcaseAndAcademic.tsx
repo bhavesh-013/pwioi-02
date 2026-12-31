@@ -93,7 +93,7 @@ export function HomeShowcaseSection({
             </div>
 
             <p className="text-[12.5px] text-[var(--campus-body)] lg:text-right">
-              Baseline: {PRD_BASELINES.showcaseTotal} showcase entries (SOT {PRD_BASELINES.showcaseSOT} · SOM {PRD_BASELINES.showcaseSOM}). Illustrative sample records shown below.
+              Sample portfolios across {PRD_BASELINES.showcaseTotal} showcase entries (SOT {PRD_BASELINES.showcaseSOT} · SOM {PRD_BASELINES.showcaseSOM}).
             </p>
           </div>
         </div>
@@ -125,7 +125,7 @@ export function HomeShowcaseSection({
                       initials={student.initials}
                       indexLabel={`0${safeOffset + idx + 1}`}
                       campus={student.campus}
-                      subtitle={`${student.school} · Illustrative Profile`}
+                      subtitle={`${student.school} · ${cohort ?? ''}`}
                       className="rounded-[2px] border border-[var(--campus-border)] group-hover:scale-[1.01]"
                     />
                     <div className="relative z-20 -mt-14 mx-4 bg-white border border-[var(--campus-border)] p-4 sm:p-5 rounded-[2px] transition-colors group-hover:border-[var(--campus-primary)]">
@@ -335,7 +335,14 @@ export function HomeAcademicSection() {
                             <p>{info.semesters[0].summary}</p>
                             {info.firstMod && (
                               <p className="text-[13px]">
-                                <strong className="font-medium text-[var(--campus-ink)]">Sample outcome:</strong> {info.firstMod.outcomes}
+                                <strong className="font-medium text-[var(--campus-ink)]">Featured course:</strong>{' '}
+                                <Link
+                                  to={`/academics/${school.toLowerCase()}/${info.firstMod.code.toLowerCase()}`}
+                                  className="font-semibold text-[var(--campus-primary)] hover:underline"
+                                >
+                                  {info.firstMod.code} · {info.firstMod.title}
+                                </Link>{' '}
+                                — {info.firstMod.outcomes}
                               </p>
                             )}
                           </>

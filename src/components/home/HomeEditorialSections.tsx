@@ -316,16 +316,18 @@ export function HomeMentorsSection() {
                       {mentor.name}
                     </h3>
                   </Link>
-                  <a
-                    href={mentor.linkedinUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`View LinkedIn profile of ${mentor.name}`}
-                    className="inline-flex items-center gap-1 text-[12.5px] font-medium text-[var(--campus-primary)] hover:underline shrink-0 pt-1"
-                  >
-                    LinkedIn
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
+                  {mentor.linkedinUrl && (
+                    <a
+                      href={mentor.linkedinUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`View LinkedIn profile of ${mentor.name}`}
+                      className="inline-flex items-center gap-1 text-[12.5px] font-medium text-[var(--campus-primary)] hover:underline shrink-0 pt-1"
+                    >
+                      LinkedIn
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  )}
                 </div>
                 <p className="text-[14px] text-[var(--campus-ink)]">
                   {mentor.designation} · {mentor.companyHistory}
@@ -341,7 +343,7 @@ export function HomeMentorsSection() {
 
         <div className="mt-10 pt-5 border-t border-[var(--campus-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <p className="text-[12.5px] text-[var(--campus-body)]">
-            School of Technology, School of Management & Core Leadership only. Illustrative directory records shown in prototype mode.
+            Faculty directory across the School of Technology, School of Management, and Core Leadership.
           </p>
           <Link
             to="/faculty"

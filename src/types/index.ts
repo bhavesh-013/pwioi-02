@@ -42,6 +42,13 @@ export interface CampusInfo {
 export type ShowcaseCategory = 'Internships' | 'Startups' | 'Projects' | 'Placements';
 export type PlacementStatus = 'Full-Time Placed' | 'Active Internship' | 'Ready to Hire';
 
+export interface StudentExperienceItem {
+  role: string;
+  organization: string;
+  period: string;
+  summary: string;
+}
+
 export interface StudentShowcaseItem {
   id: string;
   name: string;
@@ -54,15 +61,20 @@ export interface StudentShowcaseItem {
   category: ShowcaseCategory;
   role: string;
   organization: string;
+  shortIntro: string;
   headlineAchievement: string;
+  story: string;
+  achievements: string[];
+  experience: StudentExperienceItem[];
+  linkedProjectIds?: string[];
   skills: string[];
   hasConsent: boolean;
   isIllustrativeRecord: boolean;
   links?: {
     linkedin?: string;
     github?: string;
+    portfolio?: string;
     resume?: string;
-    kaggle?: string;
   };
 }
 
@@ -76,7 +88,14 @@ export interface ProjectItem {
   summary: string;
   stack: string[];
   buildersLabel: string;
+  leadStudentId?: string;
   url?: string;
+}
+
+export interface EventScheduleItem {
+  time: string;
+  title: string;
+  detail: string;
 }
 
 export interface EventItem {
@@ -88,9 +107,13 @@ export interface EventItem {
   dateDisplay: string;
   timeIST: string;
   campus: CityCampusId;
+  clubId?: string;
   clubName: string;
   venue: string;
   shortDescription: string;
+  fullDescription?: string;
+  schedule?: EventScheduleItem[];
+  recapNotes?: string;
   image?: string;
   imageAlt: string;
   isFeatured?: boolean;
@@ -98,6 +121,12 @@ export interface EventItem {
   hostedByPresident?: string;
   attendeeCount?: number;
   fromPrototypeApproval?: boolean;
+}
+
+export interface ClubMemberHighlight {
+  name: string;
+  role: string;
+  cohort: CohortCode;
 }
 
 export interface ClubItem {
@@ -109,6 +138,9 @@ export interface ClubItem {
   presidentName: string;
   presidentCohort: CohortCode;
   memberCount: number;
+  activities: string[];
+  achievements: string[];
+  featuredMembers: ClubMemberHighlight[];
   approvedEvents: number;
   verifiedGalleryRecaps: number;
   monthlyWorkLogs: number;
@@ -130,7 +162,7 @@ export interface MentorItem {
   campuses: CityCampusId[];
   mentoredSubjects: string;
   yearsLabel: string;
-  linkedinUrl: string;
+  linkedinUrl?: string;
   bio: string;
   isIllustrativeRecord: boolean;
 }
@@ -138,9 +170,13 @@ export interface MentorItem {
 export interface CurriculumModule {
   code: string;
   title: string;
+  credits: number;
+  hoursPerWeek: number;
+  assessmentFormat: string;
   what: string;
   why: string;
   outcomes: string;
+  syllabusTopics: string[];
   tools: string[];
   mentorIds: string[];
 }

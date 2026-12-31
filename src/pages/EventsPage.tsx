@@ -11,8 +11,10 @@ export function EventsPage() {
   const { events } = usePublishing();
   const [timing, setTiming] = useState<'upcoming' | 'past'>('upcoming');
   const [category, setCategory] = useState<string>('All');
+  const [clubFilter, setClubFilter] = useState<string>('All');
 
   const categories = useMemo(() => ['All', ...Array.from(new Set(events.map((e) => e.category)))], [events]);
+  const clubOptions = useMemo(() => ['All', ...Array.from(new Set(events.map((e) => e.clubName)))], [events]);
 
   const filtered = useMemo(() => {
     return events
@@ -20,10 +22,11 @@ export function EventsPage() {
         if (e.timing !== timing) return false;
         if (activeCampus !== 'all' && e.campus !== activeCampus) return false;
         if (category !== 'All' && e.category !== category) return false;
+        if (clubFilter !== 'All' && e.clubName !== clubFilter) return false;
         return true;
       })
       .sort((a, b) => (timing === 'upcoming' ? a.dateISO.localeCompare(b.dateISO) : b.dateISO.localeCompare(a.dateISO)));
-  }, [events, timing, activeCampus, category]);
+  }, [events, timing, activeCampus, category, clubFilter]);
 
   const featured = filtered[0];
   const rest = filtered.slice(1);
@@ -37,7 +40,7 @@ export function EventsPage() {
             <p className="text-[13px] font-medium text-[var(--campus-primary)]">Campus Events Publication</p>
             <h1 className="type-page-title text-[var(--campus-ink)]">Campus never stands still.</h1>
             <p className="text-[16px] leading-relaxed text-[var(--campus-body)]">
-              Upcoming events are sorted soonest-first and past events newest-first. Click any event for its dedicated detail page and calendar export.
+              Browse upcoming sessions and completed event recaps across all four campuses, open schedules, RSVP, or export to your calendar.
             </p>
           </div>
 
@@ -71,6 +74,16 @@ export function EventsPage() {
               >
                 {categories.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
+
+              <label htmlFor="event-club" className="text-[13px] text-[var(--campus-body)] ml-1">Club:</label>
+              <select
+                id="event-club"
+                value={clubFilter}
+                onChange={(e) => setClubFilter(e.target.value)}
+                className="h-[40px] px-3 rounded-[4px] border border-[var(--campus-border)] bg-white text-[13.5px] max-w-[220px]"
+              >
+                {clubOptions.map((club) => <option key={club} value={club}>{club === 'All' ? 'All Clubs' : club}</option>)}
+              </select>
             </div>
           </div>
         </div>
@@ -85,7 +98,7 @@ export function EventsPage() {
                 <p className="text-[14.5px] text-[var(--campus-body)]">View all four campuses or switch to {timing === 'upcoming' ? 'past' : 'upcoming'} events.</p>
               </div>
               <div className="flex flex-wrap gap-3">
-                <button type="button" onClick={() => { setActiveCampus('all'); setCategory('All'); }} className="h-[46px] px-5 rounded-[4px] text-sm font-medium text-white cursor-pointer" style={{ backgroundColor: 'var(--campus-primary)' }}>
+                <button type="button" onClick={() => { setActiveCampus('all'); setCategory('All'); setClubFilter('All'); }} className="h-[46px] px-5 rounded-[4px] text-sm font-medium text-white cursor-pointer" style={{ backgroundColor: 'var(--campus-primary)' }}>
                   View All 4 Campuses
                 </button>
                 <button type="button" onClick={() => setTiming(timing === 'upcoming' ? 'past' : 'upcoming')} className="h-[46px] px-5 rounded-[4px] text-sm font-medium border border-[var(--campus-border)] cursor-pointer">

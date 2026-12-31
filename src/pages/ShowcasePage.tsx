@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Download, RotateCcw, Search } from 'lucide-react';
+import { ArrowRight, Download, RotateCcw, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { formatCohortLabel } from '../config/site';
 import { useCampus } from '../context/CampusContext';
@@ -66,13 +66,13 @@ export function ShowcasePage({ onOpenReport }: ShowcasePageProps) {
                 Students into leaders.
               </h1>
               <p className="text-[15.5px] leading-relaxed text-[var(--campus-body)] max-w-2xl">
-                Search and filter across campuses, schools, placement status, and short cohort labels (Class of '27, Class of '28, Class of '29). Prototype sample profiles are clearly marked.
+                Search and filter across campuses, schools, placement status, and graduating cohorts (Class of '27, Class of '28, Class of '29). Click any student card to view their full portfolio.
               </p>
             </div>
             <div className="lg:col-span-5 flex flex-wrap lg:justify-end gap-3">
               <Link
                 to="/showcase"
-                className="inline-flex items-center justify-center h-[48px] px-5 rounded-[4px] border border-[var(--campus-primary)] text-[var(--campus-primary)] bg-white text-[14px] font-medium"
+                className="inline-flex items-center justify-center h-[48px] px-5 rounded-[4px] border border-[var(--campus-primary)] text-[var(--campus-primary)] bg-white text-[14px] font-medium hover:bg-[var(--campus-bg-soft)] transition-colors"
               >
                 Projects & Startups
               </Link>
@@ -91,7 +91,7 @@ export function ShowcasePage({ onOpenReport }: ShowcasePageProps) {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-6 border-t border-[var(--campus-border)] tabular-nums">
             <div>
               <div className="font-display text-3xl font-extrabold text-[var(--campus-ink)]">{PRD_BASELINES.placedSOT + PRD_BASELINES.placedSOM}</div>
-              <div className="text-[12.5px] text-[var(--campus-body)] mt-1">Full-Time Placed (SOT Baseline)</div>
+              <div className="text-[12.5px] text-[var(--campus-body)] mt-1">Full-Time Placed</div>
             </div>
             <div>
               <div className="font-display text-3xl font-extrabold text-[var(--campus-ink)]">{PRD_BASELINES.internshipsSOT + PRD_BASELINES.internshipsSOM}</div>
@@ -103,7 +103,7 @@ export function ShowcasePage({ onOpenReport }: ShowcasePageProps) {
             </div>
             <div>
               <div className="font-display text-3xl font-extrabold text-[var(--campus-ink)]">{PRD_BASELINES.showcaseTotal}</div>
-              <div className="text-[12.5px] text-[var(--campus-body)] mt-1">Total Showcase Entries</div>
+              <div className="text-[12.5px] text-[var(--campus-body)] mt-1">Showcase Cohort Size</div>
             </div>
           </div>
         </div>
@@ -153,10 +153,24 @@ export function ShowcasePage({ onOpenReport }: ShowcasePageProps) {
               </select>
             </div>
           </div>
+          {(query || school !== 'ALL' || status !== 'ALL' || batch !== 'ALL' || activeCampus !== 'all') && (
+            <div className="flex items-center justify-between text-[13px] text-[var(--campus-body)]">
+              <span className="tabular-nums">Showing {filteredStudents.length} matching student profiles</span>
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="inline-flex items-center gap-1.5 font-medium text-[var(--campus-primary)] hover:underline cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                Reset filters
+              </button>
+            </div>
+          )}
 
           {filteredStudents.length === 0 ? (
             <div className="py-16 text-center space-y-4">
               <h2 className="type-card text-2xl text-[var(--campus-ink)]">No matching student records</h2>
+              <p className="text-[14.5px] text-[var(--campus-body)]">Try clearing one or more filters to view all sample student portfolios.</p>
               <button type="button" onClick={resetFilters} className="inline-flex items-center gap-2 h-[46px] px-6 rounded-[4px] text-[14px] font-medium text-white cursor-pointer" style={{ backgroundColor: 'var(--campus-primary)' }}>
                 <RotateCcw className="w-4 h-4" />
                 Reset filters
@@ -167,33 +181,39 @@ export function ShowcasePage({ onOpenReport }: ShowcasePageProps) {
               {filteredStudents.map((student, idx) => {
                 const cohort = formatCohortLabel(student.graduationYear);
                 return (
-                  <article key={student.id} className="flex flex-col group">
-                    <Link to={`/students/${student.id}`} className="block relative">
+                  <article key={student.id} className="group">
+                    <Link
+                      to={`/students/${student.id}`}
+                      className="flex flex-col h-full focus-visible:outline-2 rounded-[2px]"
+                    >
                       <MonographPortrait
                         initials={student.initials}
                         indexLabel={String(idx + 1).padStart(2, '0')}
                         campus={student.campus}
-                        subtitle={`${student.school} · Illustrative Profile`}
+                        subtitle={`${student.school} · ${cohort ?? ''}`}
                         className="rounded-[2px] border border-[var(--campus-border)] group-hover:scale-[1.01]"
                       />
                       <div className="relative z-20 -mt-12 mx-3.5 bg-white border border-[var(--campus-border)] p-4 rounded-[2px] group-hover:border-[var(--campus-primary)] transition-colors">
                         <div className="flex items-start justify-between gap-2">
-                          <h3 className="type-card text-[19px] text-[var(--campus-ink)] group-hover:text-[var(--campus-primary)]">{student.name}</h3>
+                          <h2 className="type-card text-[19px] text-[var(--campus-ink)] group-hover:text-[var(--campus-primary)] transition-colors">
+                            {student.name}
+                          </h2>
                           {cohort && <span className="text-[12px] font-semibold text-[var(--campus-primary)] tabular-nums whitespace-nowrap pt-1">{cohort}</span>}
                         </div>
                         <p className="text-[13.5px] font-medium text-[var(--campus-ink)] mt-0.5">{student.role}</p>
                         <p className="text-[13px] text-[var(--campus-body)]">{student.organization}</p>
                       </div>
-                    </Link>
-                    <div className="pt-3.5 px-1 space-y-2">
-                      <p className="text-[13.5px] leading-relaxed text-[var(--campus-body)]">{student.headlineAchievement}</p>
-                      <div className="pt-2 border-t border-[var(--campus-border)] flex items-center justify-between text-[12.5px]">
-                        <span className="font-medium text-[var(--campus-ink)] capitalize">{student.campus} · {student.status}</span>
-                        <Link to={`/students/${student.id}`} className="text-[var(--campus-primary)] font-medium hover:underline">
-                          View Profile →
-                        </Link>
+                      <div className="pt-3.5 px-1 space-y-2.5 flex-1 flex flex-col justify-between">
+                        <p className="text-[13.5px] leading-relaxed text-[var(--campus-body)]">{student.shortIntro}</p>
+                        <div className="pt-2 border-t border-[var(--campus-border)] flex items-center justify-between text-[12.5px]">
+                          <span className="font-medium text-[var(--campus-ink)] capitalize">{student.campus} · {student.status}</span>
+                          <span className="inline-flex items-center gap-1 text-[var(--campus-primary)] font-semibold group-hover:translate-x-0.5 transition-transform">
+                            View Profile
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </span>
+                        </div>
                       </div>
-                    </div>
+                    </Link>
                   </article>
                 );
               })}

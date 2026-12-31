@@ -63,7 +63,7 @@ export function ShowcaseStoryPage() {
               </p>
             </div>
             <p className="text-[12.5px] pt-4 border-t border-[var(--campus-border)]">
-              Prototype record note: Verified employer names, external URLs, and consented write-ups will replace illustrative copy when connected to the production showcase API.
+              Sample cohort case study illustrating student project and internship outcomes.
             </p>
           </div>
 
@@ -83,11 +83,11 @@ export function ShowcaseStoryPage() {
               </div>
             </dl>
             <Link
-              to={internship ? `/students/${internship.id}` : '/students'}
+              to={internship ? `/students/${internship.id}` : project?.leadStudentId ? `/students/${project.leadStudentId}` : '/students'}
               className="inline-flex items-center justify-center w-full h-[46px] px-5 rounded-[4px] text-[14px] font-medium text-white"
               style={{ backgroundColor: 'var(--campus-primary)' }}
             >
-              {internship ? 'View Student Profile' : 'Browse Student Directory'}
+              {internship || project?.leadStudentId ? 'View Lead Student Profile' : 'Browse Student Directory'}
             </Link>
           </aside>
         </div>

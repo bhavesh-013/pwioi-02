@@ -38,7 +38,7 @@ export function GalleryPage({ onOpenLightbox }: GalleryPageProps) {
             </p>
             <h1 className="type-page-title text-white">Beyond the classroom.</h1>
             <p className="text-[15.5px] leading-relaxed" style={{ color: 'var(--campus-on-dark-muted)' }}>
-              Filter by campus, event, or year. Click any frame to launch the keyboard- and swipe-accessible lightbox.
+              Filter by campus, event, or year. Select any photograph to view it full-screen with captions and notes.
             </p>
           </div>
 

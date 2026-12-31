@@ -6,7 +6,13 @@ import { CAMPUS_MEDIA } from '../data/media';
 import { GalleryItem, StudentShowcaseItem } from '../types';
 import { EditorialImage } from '../components/EditorialImage';
 import { HomeAcademicSection, HomeShowcaseSection } from '../components/home/HomeShowcaseAndAcademic';
-import { HomeClubsSection, HomeEventsSection, HomeGallerySection, HomeMentorsSection } from '../components/home/HomeEditorialSections';
+import {
+  HomeClubsSection,
+  HomeEventsSection,
+  HomeGallerySection,
+  HomeMentorsSection,
+} from '../components/home/HomeEditorialSections';
+import { HomeFeedbackSection } from '../components/home/HomeFeedbackSection';
 
 interface HomePageProps {
   onOpenLightbox: (items: GalleryItem[], index: number) => void;
@@ -24,7 +30,7 @@ export function HomePage({ onOpenLightbox, onOpenReport }: HomePageProps) {
   const stats = activeCampusInfo
     ? [
         { value: '1', label: 'Selected Campus' },
-        { value: String(activeCampusInfo.studentCount), label: 'Students (PRD Baseline)' },
+        { value: String(activeCampusInfo.studentCount), label: 'Students (SOT + SOM)' },
         { value: String(activeCampusInfo.clubCount), label: 'Active Student Clubs' },
         { value: String(activeCampusInfo.mentorCount), label: 'Campus-Linked Mentors' },
       ]
@@ -79,7 +85,7 @@ export function HomePage({ onOpenLightbox, onOpenReport }: HomePageProps) {
         <div className="relative z-10 h-full editorial-container flex flex-col justify-end pb-12 sm:pb-16 lg:pb-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-end gap-6">
             <div className="lg:col-span-6 space-y-5">
-              <p className="text-[13px] font-medium tracking-[0.06em] uppercase text-white/85">
+              <p className="text-[13.5px] font-medium tracking-[0.02em] text-white/85">
                 {activeCampusInfo ? `${activeCampusInfo.name} Campus · ${activeCampusInfo.regionLabel}` : 'Four campuses. One community.'}
               </p>
               <h1 className="type-hero text-white">
@@ -115,7 +121,7 @@ export function HomePage({ onOpenLightbox, onOpenReport }: HomePageProps) {
         </div>
       </section>
 
-      {/* 02. Institutional Statistics Strip */}
+      {/* Institutional Statistics Strip */}
       <section aria-label="Key institutional figures" className="bg-white border-b border-[var(--campus-border)]">
         <div className="editorial-container py-8 md:py-10">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-6 lg:gap-y-0">
@@ -139,7 +145,7 @@ export function HomePage({ onOpenLightbox, onOpenReport }: HomePageProps) {
         </div>
       </section>
 
-      {/* 03. Campus Exploration */}
+      {/* 02. Campus Exploration */}
       <section aria-labelledby="campuses-heading" className="section-space bg-white">
         <div className="editorial-container">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-end mb-12 md:mb-16">
@@ -195,7 +201,7 @@ export function HomePage({ onOpenLightbox, onOpenReport }: HomePageProps) {
                           )}
                         </h3>
                         <p className="text-[13.5px] text-[var(--campus-body)]">
-                          {campus.cityState} · {campus.clubCount} verified clubs · {campus.studentCount} students
+                          {campus.cityState} · {campus.clubCount} clubs · {campus.studentCount} students
                         </p>
                       </div>
                       <span
@@ -212,28 +218,29 @@ export function HomePage({ onOpenLightbox, onOpenReport }: HomePageProps) {
             })}
           </div>
           <p className="mt-10 text-[12px] text-[var(--campus-body)]">
-            Photography note: City campus visuals are illustrative documentary mood photographs, not photographs of specific named PWIOI buildings.
+            Photography note: City campus visuals are illustrative documentary mood photographs representing each campus environment.
           </p>
         </div>
       </section>
 
-      {/* 04. Student Showcase */}
+      {/* 03. Internship and Startup Showcase */}
       <HomeShowcaseSection onOpenReport={onOpenReport} />
 
-      {/* 05. Academic Experience */}
-      <HomeAcademicSection />
-
-      {/* 06. Events */}
+      {/* 04. Events and Clubs */}
       <HomeEventsSection />
-
-      {/* 07. Clubs */}
       <HomeClubsSection />
 
-      {/* 08. Faculty & Mentors */}
+      {/* 05. Academics */}
+      <HomeAcademicSection />
+
+      {/* 06. Faculty and Mentors */}
       <HomeMentorsSection />
 
-      {/* 09. Campus Gallery */}
+      {/* 07. Campus Gallery */}
       <HomeGallerySection onOpenLightbox={onOpenLightbox} />
+
+      {/* 08. Parent Feedback */}
+      <HomeFeedbackSection />
     </div>
   );
 }

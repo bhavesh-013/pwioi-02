@@ -36,7 +36,7 @@ export function FacultyPage() {
               who inspire.
             </h1>
             <p className="text-[16px] leading-relaxed text-[var(--campus-body)]">
-              Directory scoped strictly to School of Technology, School of Management, and Core Leadership. School of Healthcare profiles have been permanently removed.
+              Directory of industry mentors and faculty across the School of Technology, School of Management, and Core Leadership.
             </p>
           </div>
 
@@ -85,31 +85,34 @@ export function FacultyPage() {
                     subtitle={mentor.school}
                     className="rounded-[2px] border border-[var(--campus-border)] group-hover:scale-[1.01]"
                   />
-                </Link>
-                <div className="pt-4 space-y-1.5">
-                  <div className="flex items-start justify-between gap-2">
-                    <Link to={`/faculty/${mentor.id}`}>
+                  <div className="pt-4 space-y-1.5">
+                    <div className="flex items-start justify-between gap-2">
                       <h2 className="type-card text-[20px] text-[var(--campus-ink)] group-hover:text-[var(--campus-primary)] transition-colors">
                         {mentor.name}
                       </h2>
-                    </Link>
-                    <a
-                      href={mentor.linkedinUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`View LinkedIn profile of ${mentor.name}`}
-                      className="inline-flex items-center gap-1 text-[12.5px] font-medium text-[var(--campus-primary)] hover:underline shrink-0 pt-1"
-                    >
-                      LinkedIn
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
+                      <span className="text-[12.5px] font-medium text-[var(--campus-primary)] shrink-0 pt-1">
+                        View →
+                      </span>
+                    </div>
+                    <p className="text-[14px] text-[var(--campus-ink)]">{mentor.designation} · {mentor.companyHistory}</p>
+                    <p className="text-[13.5px] text-[var(--campus-body)]">{mentor.qualification}</p>
+                    <p className="text-[13px] text-[var(--campus-body)]">
+                      Mentors in: <span className="font-medium text-[var(--campus-ink)]">{mentor.mentoredSubjects}</span> · {mentor.yearsLabel}
+                    </p>
                   </div>
-                  <p className="text-[14px] text-[var(--campus-ink)]">{mentor.designation} · {mentor.companyHistory}</p>
-                  <p className="text-[13.5px] text-[var(--campus-body)]">{mentor.qualification}</p>
-                  <p className="text-[13px] text-[var(--campus-body)]">
-                    Mentors in: <span className="font-medium text-[var(--campus-ink)]">{mentor.mentoredSubjects}</span> · {mentor.yearsLabel}
-                  </p>
-                </div>
+                </Link>
+                {mentor.linkedinUrl && (
+                  <a
+                    href={mentor.linkedinUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`View LinkedIn profile of ${mentor.name}`}
+                    className="inline-flex items-center gap-1 text-[12.5px] font-medium text-[var(--campus-primary)] hover:underline pt-2 self-start"
+                  >
+                    LinkedIn
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                )}
               </article>
             ))}
           </div>

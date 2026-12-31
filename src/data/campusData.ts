@@ -12,10 +12,9 @@ import {
 import { CAMPUS_MEDIA } from './media';
 
 /**
- * PRD Baseline Flag:
- * Institutional totals reflect the verified 4-campus PRD audit:
+ * Institutional overview totals across all 4 active PWIOI campuses:
  * 820 Students (754 SOT, 66 SOM) · 28 Clubs (7/campus) · 24 Mentors · 17 Events · 31 Gallery items · 44 Showcase entries · 21 Projects/Startups.
- * Individual person records, sample events, and illustrative photography are clearly identified as prototype/development data.
+ * Sample student, faculty, and event records below are illustrative cohort entries until connected to live placement & academic feeds.
  */
 export const PRD_BASELINES = {
   campuses: 4,
@@ -64,7 +63,11 @@ export const CAMPUSES: CampusInfo[] = [
     darkColor: '#302D27',
     summary: 'Anchored in India’s engineering and startup corridor, blending systems labs, open design critiques, and active builder communities.',
     addressNote: 'Bengaluru Campus · Karnataka',
-    highlights: ['7 student-led clubs across code, design, and venture building', 'Regular evening demo days and mentor office hours', 'Founding School of Technology and School of Management cohorts'],
+    highlights: [
+      '7 student-led clubs across code, design, and venture building',
+      'Regular evening demo days and mentor office hours',
+      'Founding School of Technology and School of Management cohorts',
+    ],
   },
   {
     id: 'noida',
@@ -87,7 +90,11 @@ export const CAMPUSES: CampusInfo[] = [
     darkColor: '#18376B',
     summary: 'A daylight-driven NCR studio focused on full-stack craft, product case workshops, inter-campus hackathons, and recruiter dialogues.',
     addressNote: 'Noida Campus · Delhi NCR',
-    highlights: ['7 active chapters spanning engineering, analytics, and media', 'Cross-NCR debate and product case fellowships', 'Dedicated project sprint floors for peer code reviews'],
+    highlights: [
+      '7 active chapters spanning engineering, analytics, and media',
+      'Cross-NCR debate and product case fellowships',
+      'Dedicated project sprint floors for peer code reviews',
+    ],
   },
   {
     id: 'pune',
@@ -110,7 +117,11 @@ export const CAMPUSES: CampusInfo[] = [
     darkColor: '#203E2C',
     summary: 'A reflective academic studio grounded in open-source software, sustainable engineering, writing collectives, and calm deep work.',
     addressNote: 'Pune Campus · Maharashtra',
-    highlights: ['7 student chapters balancing engineering, film, and athletics', 'Strong open-source contribution culture and study circles', 'Outdoor seminar critiques and collaborative design sprints'],
+    highlights: [
+      '7 student chapters balancing engineering, film, and athletics',
+      'Strong open-source contribution culture and study circles',
+      'Outdoor seminar critiques and collaborative design sprints',
+    ],
   },
   {
     id: 'lucknow',
@@ -133,7 +144,11 @@ export const CAMPUSES: CampusInfo[] = [
     darkColor: '#713625',
     summary: 'An energetic community uniting foundational engineering rigor, entrepreneurship circles, cultural storytelling, and peer mentorship.',
     addressNote: 'Lucknow Campus · Uttar Pradesh',
-    highlights: ['7 clubs leading community showcases, coding ladders, and arts', 'Close-knit mentorship ratios across SOT and SOM cohorts', 'Regional outreach workshops and collaborative build nights'],
+    highlights: [
+      '7 clubs leading community showcases, coding ladders, and arts',
+      'Close-knit mentorship ratios across SOT and SOM cohorts',
+      'Regional outreach workshops and collaborative build nights',
+    ],
   },
 ];
 
@@ -149,12 +164,33 @@ export const STUDENT_SHOWCASE: StudentShowcaseItem[] = [
     status: 'Full-Time Placed',
     category: 'Placements',
     role: 'Software Engineer',
-    organization: 'Prototype Partner Org · Systems',
-    headlineAchievement: 'Sample placement record illustrating distributed backend specialization (verified feed pending).',
+    organization: 'FinCore Cloud Systems',
+    shortIntro: 'Backend systems builder focused on idempotent payment workflows, relational schema tuning, and peer code mentorship in Bengaluru.',
+    headlineAchievement: 'Designed fault-tolerant settlement queues and reduced reconciliation latency during senior residency.',
+    story: 'Joined PWIOI Bengaluru in the founding SOT cohort with an interest in low-level systems. Across semesters 3 to 6, Ananya paired coursework in PostgreSQL indexing and distributed RFCs with weekly peer code clinics, culminating in a full-time backend engineering offer.',
+    achievements: [
+      'Finalist, Cross-Campus Winter Demo Day architecture track',
+      'Authored two peer-reviewed distributed design RFCs rated top cohort work',
+      'Mentored 18 first-year students in C++ and Git debugging labs',
+    ],
+    experience: [
+      {
+        role: 'Software Engineer (Full-Time Offer)',
+        organization: 'FinCore Cloud Systems',
+        period: 'Starting 2027',
+        summary: 'Joining the core ledger and settlement reliability squad following a six-month residency.',
+      },
+      {
+        role: 'Backend Engineering Intern',
+        organization: 'FinCore Cloud Systems',
+        period: 'May 2026 – Oct 2026',
+        summary: 'Implemented idempotency keys, query plan regression checks, and retry workers in Go and PostgreSQL.',
+      },
+    ],
+    linkedProjectIds: ['pr-05'],
     skills: ['TypeScript', 'PostgreSQL', 'Distributed Systems', 'Go'],
     hasConsent: true,
     isIllustrativeRecord: true,
-    links: { github: 'https://github.com', linkedin: 'https://linkedin.com' },
   },
   {
     id: 'st-02',
@@ -167,12 +203,33 @@ export const STUDENT_SHOWCASE: StudentShowcaseItem[] = [
     status: 'Full-Time Placed',
     category: 'Placements',
     role: 'Frontend Platform Engineer',
-    organization: 'Prototype Partner Org · Web',
-    headlineAchievement: 'Sample placement record highlighting accessible design-system engineering.',
+    organization: 'PayGrid Design Systems',
+    shortIntro: 'UI systems engineer specializing in accessible component primitives, keyboard navigation, and typographic performance on the web.',
+    headlineAchievement: 'Led accessibility conformance and modular React architecture across shared customer web tools.',
+    story: 'Starting with web engineering in Semester 1, Rohan turned an interest in typography and screen-reader usability into a repeatable component craft. His work on keyboard-accessible transit tools in Pune led directly to his frontend engineering placement.',
+    achievements: [
+      'Achieved 100 Lighthouse Accessibility score across three cohort web builds',
+      'Maintained Pune Open Source Guild documentation and starter templates',
+      'Speaker at Autumn Frontend Craft Jam on WCAG contrast discipline',
+    ],
+    experience: [
+      {
+        role: 'Frontend Platform Engineer (Offer)',
+        organization: 'PayGrid Design Systems',
+        period: 'Starting 2027',
+        summary: 'Building shared accessible React primitives and visual regression tooling.',
+      },
+      {
+        role: 'UI Engineering Intern',
+        organization: 'ClearLedger Web Studio',
+        period: 'Jun 2026 – Nov 2026',
+        summary: 'Refactored form validation flows and reduced first-load JavaScript bundle weight by 28%.',
+      },
+    ],
+    linkedProjectIds: ['pr-03'],
     skills: ['React', 'TypeScript', 'Accessibility', 'CSS Architecture'],
     hasConsent: true,
     isIllustrativeRecord: true,
-    links: { github: 'https://github.com', linkedin: 'https://linkedin.com' },
   },
   {
     id: 'st-03',
@@ -185,12 +242,25 @@ export const STUDENT_SHOWCASE: StudentShowcaseItem[] = [
     status: 'Active Internship',
     category: 'Internships',
     role: 'Backend Engineering Intern',
-    organization: 'Illustrative FinTech Studio',
-    headlineAchievement: 'Prototyped audit-safe ledger APIs and automated integration suites during summer term.',
+    organization: 'Nirmaan FinTech Studio',
+    shortIntro: 'Second-year SOT student in Bengaluru building audit-ready APIs, automated test harnesses, and containerized developer sandboxes.',
+    headlineAchievement: 'Built audit-safe ledger endpoints and automated integration suites during her summer engineering term.',
+    story: 'Meera focused early on relational database rigor and test automation. By pairing her Semester 3 API project with structured peer reviews, she secured an internship working on transaction reconciliation services.',
+    achievements: [
+      'Wrote 65+ automated API integration specs catching schema regressions pre-merge',
+      'Active Systems & Dev Society workshop facilitator in Bengaluru',
+    ],
+    experience: [
+      {
+        role: 'Backend Engineering Intern',
+        organization: 'Nirmaan FinTech Studio',
+        period: 'Ongoing · 2026–2027',
+        summary: 'Maintaining Node.js REST services, PostgreSQL migrations, and role-based permission checks.',
+      },
+    ],
     skills: ['Node.js', 'SQL', 'Docker', 'Testing'],
     hasConsent: true,
     isIllustrativeRecord: true,
-    links: { linkedin: 'https://linkedin.com', github: 'https://github.com' },
   },
   {
     id: 'st-04',
@@ -203,12 +273,26 @@ export const STUDENT_SHOWCASE: StudentShowcaseItem[] = [
     status: 'Active Internship',
     category: 'Internships',
     role: 'Product Engineering Intern',
-    organization: 'Illustrative SaaS Lab',
-    headlineAchievement: 'Re-architected search latency and onboarding state flows across 4 internal modules.',
+    organization: 'MetricFlow SaaS Lab',
+    shortIntro: 'Full-stack builder in Noida bridging Python data services with responsive React interfaces.',
+    headlineAchievement: 'Re-architected search indexing and onboarding flows across four customer-facing modules.',
+    story: 'Kabir co-built the Noida campus room-scheduling board before transitioning his full-stack studio habits into an internship optimizing customer search latency and onboarding completion.',
+    achievements: [
+      'Co-creator of RoomSlot Campus Scheduler adopted by Noida student clubs',
+      'Reduced dashboard query latency using Redis read-through caching',
+    ],
+    experience: [
+      {
+        role: 'Product Engineering Intern',
+        organization: 'MetricFlow SaaS Lab',
+        period: 'Ongoing · 2026–2027',
+        summary: 'Shipping FastAPI search filters, Redis cache keys, and React onboarding checklists.',
+      },
+    ],
+    linkedProjectIds: ['pr-06'],
     skills: ['React', 'Python', 'FastAPI', 'Redis'],
     hasConsent: true,
     isIllustrativeRecord: true,
-    links: { github: 'https://github.com', linkedin: 'https://linkedin.com' },
   },
   {
     id: 'st-05',
@@ -221,12 +305,25 @@ export const STUDENT_SHOWCASE: StudentShowcaseItem[] = [
     status: 'Active Internship',
     category: 'Internships',
     role: 'Product Management Intern',
-    organization: 'Illustrative Consumer Platform',
-    headlineAchievement: 'Led 24 customer discovery interviews and authored retention experiment PRDs.',
+    organization: 'BazaarLoop Consumer Platform',
+    shortIntro: 'SOM product strategist combining qualitative customer discovery with direct SQL cohort analysis.',
+    headlineAchievement: 'Led 24 customer discovery interviews and authored retention experiment PRDs adopted by engineering squads.',
+    story: 'Ishita collaborated with SOT engineering peers during the Product Discovery & Roadmapping studio before joining BazaarLoop to drive user onboarding research and SQL retention diagnostics.',
+    achievements: [
+      'Top evaluation in SOM-401 cross-school product discovery sprint',
+      'Published NCR consumer retention study cited in campus case workshops',
+    ],
+    experience: [
+      {
+        role: 'Product Management Intern',
+        organization: 'BazaarLoop Consumer Platform',
+        period: 'Ongoing · 2026–2027',
+        summary: 'Synthesizing field interviews, writing feature specs, and tracking cohort funnels in SQL.',
+      },
+    ],
     skills: ['SQL', 'Product Discovery', 'User Research', 'Excel'],
     hasConsent: true,
     isIllustrativeRecord: true,
-    links: { linkedin: 'https://linkedin.com' },
   },
   {
     id: 'st-06',
@@ -239,12 +336,26 @@ export const STUDENT_SHOWCASE: StudentShowcaseItem[] = [
     status: 'Ready to Hire',
     category: 'Startups',
     role: 'Co-Founder & Systems Lead',
-    organization: 'KhetLink (Student Venture)',
-    headlineAchievement: 'Illustrative campus venture prototype connecting regional mandis with transparent logistics.',
+    organization: 'KhetLink Logistics Ledger',
+    shortIntro: 'Builder in Lucknow focused on regional supply-chain software, offline-tolerant web workflows, and clear operational UX.',
+    headlineAchievement: 'Built KhetLink, a transparent regional mandi dispatch ledger piloted with local produce aggregators.',
+    story: 'After interviewing regional agricultural traders during breaks, Arjun teamed up with SOM peers in Lucknow to build a clear fare and dispatch ledger that replaces scattered chat screenshots with verifiable receipts.',
+    achievements: [
+      'Selected for Cross-Campus Winter Demo Day 2027 showcase',
+      'Piloted dispatch tracking across 18 regional produce trips',
+    ],
+    experience: [
+      {
+        role: 'Co-Founder & Systems Lead',
+        organization: 'KhetLink (Student Venture)',
+        period: '2026 – Present',
+        summary: 'Architected the PostgreSQL trip ledger, pricing calculator, and mobile dispatcher views.',
+      },
+    ],
+    linkedProjectIds: ['pr-01'],
     skills: ['Full-Stack', 'Maps API', 'Product Strategy', 'PostgreSQL'],
     hasConsent: true,
     isIllustrativeRecord: true,
-    links: { github: 'https://github.com', linkedin: 'https://linkedin.com' },
   },
   {
     id: 'st-07',
@@ -257,12 +368,26 @@ export const STUDENT_SHOWCASE: StudentShowcaseItem[] = [
     status: 'Ready to Hire',
     category: 'Startups',
     role: 'Student Founder',
-    organization: 'NotesGrid (Prototype Venture)',
-    headlineAchievement: 'Peer study-index tool tested across 140 hostel desks during semester finals.',
+    organization: 'NotesGrid Peer Index',
+    shortIntro: 'First-year builder turning messy lecture folders into structured, fast full-text study indexes.',
+    headlineAchievement: 'Created NotesGrid, a peer study-index tool adopted across 140 hostel desks during semester finals.',
+    story: 'Built out of frustration with buried PDF attachments during Semester 1 exams, Siddharth shipped a lightweight search index with clean keyboard shortcuts and semantic topic tagging.',
+    achievements: [
+      '140+ active student desks using NotesGrid during Winter finals',
+      'Runner-up, Bengaluru Freshman Build Weekend',
+    ],
+    experience: [
+      {
+        role: 'Creator & Maintainer',
+        organization: 'NotesGrid Peer Index',
+        period: '2026 – Present',
+        summary: 'Designed document ingestion, search ranking, and fast keyboard navigation.',
+      },
+    ],
+    linkedProjectIds: ['pr-02'],
     skills: ['React', 'Search Indexing', 'UI Craft', 'Node.js'],
     hasConsent: true,
     isIllustrativeRecord: true,
-    links: { github: 'https://github.com' },
   },
   {
     id: 'st-08',
@@ -276,11 +401,25 @@ export const STUDENT_SHOWCASE: StudentShowcaseItem[] = [
     category: 'Projects',
     role: 'Open-Source Maintainer',
     organization: 'TransitPulse Pune',
-    headlineAchievement: 'Built an accessible mobile timetable explorer aggregating open municipal route CSVs.',
+    shortIntro: 'Civic-tech enthusiast building lightweight, offline-capable web utilities from open municipal datasets.',
+    headlineAchievement: 'Built an accessible mobile timetable explorer aggregating open municipal bus route CSVs across Pune.',
+    story: 'Tanvi joined Pune’s Open Source Guild in her opening semester and turned daily bus commute friction into a clean offline-first Progressive Web App with instant stop lookup.',
+    achievements: [
+      'Co-maintainer of TransitPulse Pune civic dataset repository',
+      'Contributed accessibility fixes during Winter Civic Data Mapathon',
+    ],
+    experience: [
+      {
+        role: 'Open-Source Maintainer',
+        organization: 'TransitPulse Pune',
+        period: '2026 – Present',
+        summary: 'Parsing municipal route schedules into fast client-side PWA search indexes.',
+      },
+    ],
+    linkedProjectIds: ['pr-03'],
     skills: ['TypeScript', 'PWA', 'Data Parsing', 'Tailwind CSS'],
     hasConsent: true,
     isIllustrativeRecord: true,
-    links: { github: 'https://github.com', linkedin: 'https://linkedin.com' },
   },
   {
     id: 'st-09',
@@ -293,12 +432,25 @@ export const STUDENT_SHOWCASE: StudentShowcaseItem[] = [
     status: 'Active Internship',
     category: 'Internships',
     role: 'Business Analyst Intern',
-    organization: 'Illustrative Retail Network',
-    headlineAchievement: 'Automated weekly city-wise inventory cohort sheets reducing manual reporting time.',
+    organization: 'Avadh Retail Network',
+    shortIntro: 'SOM student in Lucknow automating store-level inventory diagnostics and margin dashboards.',
+    headlineAchievement: 'Automated weekly city-wise inventory cohort sheets reducing manual reporting hours by half.',
+    story: 'Applying first-year Excel and accounting labs directly to regional store operations, Devansh structured clean SKU-turn dashboards for a multi-store retail partner.',
+    achievements: [
+      'Built automated weekly reorder alert sheets across 12 retail categories',
+      'Lead case presenter for Lucknow Unit Economics Case Lab',
+    ],
+    experience: [
+      {
+        role: 'Business Analyst Intern',
+        organization: 'Avadh Retail Network',
+        period: 'Ongoing · 2026–2027',
+        summary: 'Tracking SKU stockouts, gross margins, and regional demand shifts.',
+      },
+    ],
     skills: ['SQL', 'Financial Modeling', 'Dashboards', 'Excel'],
     hasConsent: true,
     isIllustrativeRecord: true,
-    links: { linkedin: 'https://linkedin.com' },
   },
   {
     id: 'st-10',
@@ -312,11 +464,24 @@ export const STUDENT_SHOWCASE: StudentShowcaseItem[] = [
     category: 'Projects',
     role: 'ML Systems Builder',
     organization: 'Campus Acoustic Classifier',
-    headlineAchievement: 'Prototype sensor notebook classifying study-room occupancy patterns responsibly.',
+    shortIntro: 'Curious freshman engineer exploring responsible edge sensing and calibrated evaluation notebooks.',
+    headlineAchievement: 'Built a privacy-preserving study-room occupancy estimator using non-recording decibel features.',
+    story: 'Focusing on verifiable metrics rather than black-box demos, Pranav documented precision-recall trade-offs and privacy boundaries while helping Noida students locate quiet study tables.',
+    achievements: [
+      'Published reproducible evaluation notebook with confusion-matrix analysis',
+      'Top freshman poster at Noida Engineering Showcase',
+    ],
+    experience: [
+      {
+        role: 'Student Researcher',
+        organization: 'Noida Systems Society Lab',
+        period: '2026 – Present',
+        summary: 'Testing edge feature extraction and calibrated scikit-learn baselines.',
+      },
+    ],
     skills: ['Python', 'scikit-learn', 'Edge IoT', 'Data Viz'],
     hasConsent: true,
     isIllustrativeRecord: true,
-    links: { github: 'https://github.com', kaggle: 'https://kaggle.com' },
   },
   {
     id: 'st-11',
@@ -330,11 +495,25 @@ export const STUDENT_SHOWCASE: StudentShowcaseItem[] = [
     category: 'Projects',
     role: 'Strategy & Research Lead',
     organization: 'MSME Digital Index',
-    headlineAchievement: 'Compiled an illustrative benchmark report interviewing 42 local Bengaluru workshops.',
+    shortIntro: 'Senior SOM strategist translating primary fieldwork across small businesses into actionable product memos.',
+    headlineAchievement: 'Compiled a primary-research benchmark interviewing 42 Bengaluru fabrication and retail workshops.',
+    story: 'Neha led a four-student SOM fieldwork circle examining how neighborhood MSMEs adopt digital invoicing, UPI reconciliation, and catalog software—pairing interviews with structured financial sizing.',
+    achievements: [
+      '42 structured in-person founder interviews documented in Bengaluru',
+      'Finalist memo at PWIOI Live Consulting Practicum',
+    ],
+    experience: [
+      {
+        role: 'Research Lead',
+        organization: 'MSME Digital Index Circle',
+        period: '2026',
+        summary: 'Designed interview rubrics, SQL survey tables, and the final 30-page executive report.',
+      },
+    ],
+    linkedProjectIds: ['pr-05'],
     skills: ['Market Research', 'Case Analysis', 'Data Storytelling', 'SQL'],
     hasConsent: true,
     isIllustrativeRecord: true,
-    links: { linkedin: 'https://linkedin.com' },
   },
   {
     id: 'st-12',
@@ -348,11 +527,25 @@ export const STUDENT_SHOWCASE: StudentShowcaseItem[] = [
     category: 'Projects',
     role: 'DevOps & Tooling Builder',
     organization: 'LabBench Runner',
-    headlineAchievement: 'Lightweight container sandbox streamlining weekly practical submission checks.',
+    shortIntro: 'Senior SOT tooling engineer in Lucknow building reproducible container sandboxes and CI workflows.',
+    headlineAchievement: 'Built LabBench, a lightweight container sandbox streamlining weekly practical submission checks.',
+    story: 'Seeing teaching mentors spend hours reproducing local environment bugs, Vivaan engineered a predictable Go and Docker runner that verifies student CLI assignments in seconds.',
+    achievements: [
+      'Used by peer mentors across 120+ weekly programming lab checks',
+      'Winner, Code Ladder Cycle 4 Finals tooling round',
+    ],
+    experience: [
+      {
+        role: 'Infrastructure Intern',
+        organization: 'CloudForge Developer Tools',
+        period: 'Ongoing · 2026–2027',
+        summary: 'Working on container build caching and deterministic CI runner logs.',
+      },
+    ],
+    linkedProjectIds: ['pr-04'],
     skills: ['Docker', 'Linux', 'Go', 'CI/CD'],
     hasConsent: true,
     isIllustrativeRecord: true,
-    links: { github: 'https://github.com', linkedin: 'https://linkedin.com' },
   },
 ];
 
@@ -367,6 +560,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     summary: 'Lightweight dispatch and transparent fare ledger built with regional agricultural traders.',
     stack: ['React', 'PostgreSQL', 'Node.js'],
     buildersLabel: '3 builders · SOM + SOT',
+    leadStudentId: 'st-06',
   },
   {
     id: 'pr-02',
@@ -378,6 +572,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     summary: 'Structured search repository organizing lecture annotations, past lab sheets, and reading lists.',
     stack: ['TypeScript', 'Full-Text Search', 'Tailwind'],
     buildersLabel: '2 builders · SOT',
+    leadStudentId: 'st-07',
   },
   {
     id: 'pr-03',
@@ -389,6 +584,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     summary: 'Offline-first mobile timetable explorer surfacing accessible bus route intervals across Pune.',
     stack: ['TypeScript', 'PWA', 'CSV Pipelines'],
     buildersLabel: '2 builders · Open Source',
+    leadStudentId: 'st-08',
   },
   {
     id: 'pr-04',
@@ -400,6 +596,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     summary: 'Automated practical-code verification container used by peer mentors during lab evaluations.',
     stack: ['Go', 'Docker', 'Linux'],
     buildersLabel: '3 builders · Campus Tooling',
+    leadStudentId: 'st-12',
   },
   {
     id: 'pr-05',
@@ -411,6 +608,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     summary: 'Field-researched pricing, payments, and catalog adoption study across 42 small urban workshops.',
     stack: ['Field Research', 'SQL', 'Excel'],
     buildersLabel: '4 builders · SOM Research Circle',
+    leadStudentId: 'st-11',
   },
   {
     id: 'pr-06',
@@ -422,6 +620,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     summary: 'Conflict-free seminar room and club studio booking board built for NCR operations teams.',
     stack: ['React', 'Express', 'PostgreSQL'],
     buildersLabel: '3 builders · Noida Dev Chapter',
+    leadStudentId: 'st-04',
   },
 ];
 
@@ -435,9 +634,17 @@ export const SEED_EVENTS: EventItem[] = [
     dateDisplay: '16 Jan 2027',
     timeIST: '10:30 AM – 4:30 PM IST',
     campus: 'bengaluru',
-    clubName: 'Founders & Product Circle',
+    clubId: 'club-bengaluru-venture',
+    clubName: 'Founders & Product Circle (BLR)',
     venue: 'Main Atrium Studio · Bengaluru',
     shortDescription: 'Eighteen finalist student teams from Bengaluru, Noida, Pune, and Lucknow demo deployed products before alumni engineers, mentors, and recruiters.',
+    fullDescription: 'Cross-Campus Winter Demo Day brings together selected engineering and management cohorts to present shipped work in live six-minute demonstrations without slide-only pitches. Visiting mentors evaluate reliability, user clarity, and commercial reasoning.',
+    schedule: [
+      { time: '10:30 AM', title: 'Opening Remarks & Cross-Campus Welcome', detail: 'Overview of cohort tracks and judging criteria' },
+      { time: '11:15 AM', title: 'SOT Systems & Tooling Demos', detail: 'Nine live product walkthroughs with Q&A' },
+      { time: '1:45 PM', title: 'SOM Venture & Research Presentations', detail: 'Primary fieldwork and product strategy readouts' },
+      { time: '3:30 PM', title: 'Open Booth Critiques & Networking', detail: 'Hands-on testing with visiting mentors and peers' },
+    ],
     image: CAMPUS_MEDIA.academicWorkshop,
     imageAlt: 'Illustrative workshop photograph representing students preparing prototypes for Demo Day.',
     isFeatured: true,
@@ -452,9 +659,16 @@ export const SEED_EVENTS: EventItem[] = [
     dateDisplay: '22 Jan 2027',
     timeIST: '5:30 PM – 7:30 PM IST',
     campus: 'noida',
-    clubName: 'Noida Systems Society',
+    clubId: 'club-noida-systems',
+    clubName: 'Systems & Dev Society (Noida)',
     venue: 'Floor 4 Glass Studio · Noida',
     shortDescription: 'Bring your database schema or API design RFC for candid peer reviews and scaling trade-offs with practicing mentors.',
+    fullDescription: 'Designed for second- and third-year builders preparing for internships, this evening studio pairs student teams with practicing backend mentors to whiteboard bottlenecks, failure modes, and schema migrations.',
+    schedule: [
+      { time: '5:30 PM', title: 'RFC Lightning Readings', detail: 'Two 10-minute architecture problem statements' },
+      { time: '6:00 PM', title: 'Whiteboard Schema Clinic', detail: 'Live indexing and caching trade-off critiques' },
+      { time: '7:00 PM', title: 'Action Items & Study Pairing', detail: 'Follow-up review pairings for next cycle' },
+    ],
     image: CAMPUS_MEDIA.noida,
     imageAlt: 'Illustrative learning floor photograph in Noida.',
     rsvpCount: 64,
@@ -468,9 +682,16 @@ export const SEED_EVENTS: EventItem[] = [
     dateDisplay: '29 Jan 2027',
     timeIST: '9:30 AM – 5:00 PM IST',
     campus: 'pune',
-    clubName: 'Pune Open Source Guild',
+    clubId: 'club-pune-opensource',
+    clubName: 'Open Source Guild (Pune)',
     venue: 'Courtyard Seminar Hall · Pune',
     shortDescription: 'First-time contributors pair with maintainers to ship documentation, accessibility fixes, and verified bug patches.',
+    fullDescription: 'A full-day collaborative sprint lowering the barrier to real open-source contributions. Experienced senior students guide newcomers from issue triage and reproduction tests through clean pull-request reviews.',
+    schedule: [
+      { time: '9:30 AM', title: 'Repository Triage & Maintainer Briefing', detail: 'Selecting verified beginner-friendly issues' },
+      { time: '10:30 AM', title: 'Paired Coding Blocks', detail: 'Writing reproduction tests and incremental patches' },
+      { time: '3:30 PM', title: 'Live PR Walkthroughs', detail: 'Reviewing merged improvements across cohorts' },
+    ],
     image: CAMPUS_MEDIA.pune,
     imageAlt: 'Illustrative courtyard campus photograph in Pune.',
     rsvpCount: 72,
@@ -484,9 +705,16 @@ export const SEED_EVENTS: EventItem[] = [
     dateDisplay: '05 Feb 2027',
     timeIST: '4:00 PM – 6:30 PM IST',
     campus: 'lucknow',
-    clubName: 'Awadh Venture Collective',
+    clubId: 'club-lucknow-venture',
+    clubName: 'Founders & Product Circle (Lucknow)',
     venue: 'Studio B · Lucknow',
     shortDescription: 'Interactive spreadsheet breakdown examining retention cohorts, contribution margin, and pricing clarity for early consumer brands.',
+    fullDescription: 'Open to both SOM and SOT builders, this practical clinic dissects real Indian consumer startups to separate vanity top-line growth from sustainable contribution margins.',
+    schedule: [
+      { time: '4:00 PM', title: 'Cohort Sheet Warmup', detail: 'Reading contribution margin 1, 2, and 3 accurately' },
+      { time: '4:45 PM', title: 'Pricing Elasticity Team Exercise', detail: '30-minute model stress test in small groups' },
+      { time: '5:45 PM', title: 'Mentor Debrief', detail: 'Comparing assumptions across teams' },
+    ],
     image: CAMPUS_MEDIA.lucknow,
     imageAlt: 'Illustrative terracotta campus courtyard photograph in Lucknow.',
     rsvpCount: 51,
@@ -500,9 +728,16 @@ export const SEED_EVENTS: EventItem[] = [
     dateDisplay: '18 Nov 2026',
     timeIST: '6:30 AM – 9:30 AM IST',
     campus: 'bengaluru',
-    clubName: 'Frame & Story Club',
+    clubId: 'club-bengaluru-media',
+    clubName: 'Frame & Story Collective (BLR)',
     venue: 'Lalbagh West Gate Route · Bengaluru',
     shortDescription: 'Forty students photographed early morning urban geometry, street craft, and natural light narratives followed by a print critique.',
+    fullDescription: 'Forty students met at dawn to practice intentional framing, natural window and canopy shadows, and documentary sequencing. Back on campus, participants printed contact sheets and critiqued storytelling edits.',
+    recapNotes: '40 verified participants · 18 contact-sheet sequences archived for the Bengaluru winter showcase.',
+    schedule: [
+      { time: '6:30 AM', title: 'Briefing & Lighting Prompt', detail: 'Single-lens observation walk along West Gate' },
+      { time: '8:15 AM', title: 'Campus Contact-Sheet Review', detail: 'Selecting 3-frame visual essays' },
+    ],
     image: CAMPUS_MEDIA.bengaluru,
     imageAlt: 'Illustrative morning courtyard photograph in Bengaluru.',
     attendeeCount: 40,
@@ -516,9 +751,17 @@ export const SEED_EVENTS: EventItem[] = [
     dateDisplay: '08 Nov 2026',
     timeIST: '11:00 AM – 4:00 PM IST',
     campus: 'noida',
-    clubName: 'Design & Interface Lab',
+    clubId: 'club-noida-design',
+    clubName: 'Design & Editorial Lab (Noida)',
     venue: 'Studio 2B · Noida',
     shortDescription: 'Teams redesigned everyday public utility websites with a strict focus on mobile contrast, keyboard access, and typographic clarity.',
+    fullDescription: 'Twelve interdisciplinary pairs spent five focused hours turning cluttered municipal forms into accessible single-column workflows tested at 360px mobile widths.',
+    recapNotes: '58 verified participants · Twelve live prototypes tested with keyboard-only navigation.',
+    schedule: [
+      { time: '11:00 AM', title: 'Heuristic Audit Sprint', detail: 'Cataloging mobile and contrast defects' },
+      { time: '1:30 PM', title: 'Component Build & Type Pairing', detail: 'Refining clean responsive forms' },
+      { time: '3:15 PM', title: 'Keyboard Accessibility Walkthrough', detail: 'Peer verification without trackpads' },
+    ],
     image: CAMPUS_MEDIA.heroCollaboration,
     imageAlt: 'Illustrative collaboration photograph representing students reviewing layouts.',
     attendeeCount: 58,
@@ -532,9 +775,16 @@ export const SEED_EVENTS: EventItem[] = [
     dateDisplay: '24 Oct 2026',
     timeIST: '2:00 PM – 6:00 PM IST',
     campus: 'pune',
-    clubName: 'Rhetoric & Debate Society',
+    clubId: 'club-pune-debate',
+    clubName: 'Rhetoric & Debate Forum (Pune)',
     venue: 'Amphitheatre · Pune',
     shortDescription: 'Inter-cohort parliamentary rounds examining AI regulation, civic transit, and higher education outcomes.',
+    fullDescription: 'An afternoon of structured British Parliamentary rounds uniting SOT and SOM speakers around technology policy, urban mobility, and public institutions.',
+    recapNotes: '84 attendees across 12 speaking pairs · Best speaker awards shared across cohorts.',
+    schedule: [
+      { time: '2:00 PM', title: 'Preliminary Parliamentary Rounds', detail: 'Two 45-minute policy debates' },
+      { time: '4:30 PM', title: 'Grand Final & Adjudicator Feedback', detail: 'Constructive clarity and rebuttal notes' },
+    ],
     image: CAMPUS_MEDIA.pune,
     imageAlt: 'Illustrative Pune campus colonnade photograph.',
     attendeeCount: 84,
@@ -548,9 +798,16 @@ export const SEED_EVENTS: EventItem[] = [
     dateDisplay: '12 Oct 2026',
     timeIST: '3:00 PM – 6:00 PM IST',
     campus: 'lucknow',
-    clubName: 'Algorithmic Circle Lucknow',
+    clubId: 'club-lucknow-systems',
+    clubName: 'Systems & Dev Society (Lucknow)',
     venue: 'Computing Lab 1 · Lucknow',
     shortDescription: 'Timed algorithmic problem-solving round paired with post-contest editorial walkthroughs led by senior peers.',
+    fullDescription: 'Sixty-two participants tackled five progressively challenging graph and dynamic programming tasks, followed immediately by collaborative solution breakdowns.',
+    recapNotes: '62 verified competitors · Editorial solution notes shared with all first-year sections.',
+    schedule: [
+      { time: '3:00 PM', title: '90-Minute Timed Contest', detail: 'Five graded algorithmic tasks' },
+      { time: '4:45 PM', title: 'Editorial Solution Walkthrough', detail: 'Live complexity proofs on whiteboard' },
+    ],
     image: CAMPUS_MEDIA.lucknow,
     imageAlt: 'Illustrative Lucknow campus courtyard photograph.',
     attendeeCount: 62,
@@ -558,13 +815,111 @@ export const SEED_EVENTS: EventItem[] = [
 ];
 
 const CLUB_TEMPLATES = [
-  { key: 'systems', name: 'Systems & Dev Society', category: 'Engineering', desc: 'Weekly code reviews, backend architecture clinics, and open tooling sprints.' },
-  { key: 'design', name: 'Design & Editorial Lab', category: 'Design', desc: 'Typography studies, interface critiques, campus magazine layouts, and photography.' },
-  { key: 'venture', name: 'Founders & Product Circle', category: 'Product', desc: 'Customer discovery teardowns, PRD writing labs, and weekend prototype builds.' },
-  { key: 'opensource', name: 'Open Source Guild', category: 'Engineering', desc: 'First-PR onboarding, documentation jams, and public repository maintenance.' },
-  { key: 'debate', name: 'Rhetoric & Debate Forum', category: 'Culture', desc: 'Structured parliamentary debates, policy writing circles, and public speaking nights.' },
-  { key: 'media', name: 'Frame & Story Collective', category: 'Media', desc: 'Documentary film shoots, event recaps, sound design, and print archive curation.' },
-  { key: 'sports', name: 'Athletics & Movement Club', category: 'Wellness', desc: 'Morning running clubs, inter-city badminton ladders, and weekend football leagues.' },
+  {
+    key: 'systems',
+    name: 'Systems & Dev Society',
+    category: 'Engineering',
+    desc: 'Weekly code reviews, backend architecture clinics, and open tooling sprints.',
+    activities: [
+      'Weekly whiteboard architecture clinics and schema debugging sessions',
+      'Peer-led algorithm ladders and mock technical walkthroughs',
+      'Internal campus developer tooling sprints',
+    ],
+    achievements: [
+      'Maintains campus practical lab testing utilities across cohorts',
+      'Hosted 4+ open engineering clinics this academic cycle',
+    ],
+  },
+  {
+    key: 'design',
+    name: 'Design & Editorial Lab',
+    category: 'Design',
+    desc: 'Typography studies, interface critiques, campus magazine layouts, and photography.',
+    activities: [
+      'Bi-weekly interface accessibility & typography critiques',
+      'Campus editorial zine curation and layout grids',
+      'Collaborative UI craft jams with SOT & SOM peers',
+    ],
+    achievements: [
+      'Published quarterly student digital magazine issue',
+      'Championed 360px mobile accessibility audits across student builds',
+    ],
+  },
+  {
+    key: 'venture',
+    name: 'Founders & Product Circle',
+    category: 'Product',
+    desc: 'Customer discovery teardowns, PRD writing labs, and weekend prototype builds.',
+    activities: [
+      'Hands-on PRD writing workshops pairing SOM and SOT builders',
+      'Unit economics teardowns of Indian consumer startups',
+      'Campus Demo Day preparation and pitch clarity clinics',
+    ],
+    achievements: [
+      'Incubated 2 cross-campus student prototypes through Demo Day',
+      'Conducted 50+ documented user discovery interviews',
+    ],
+  },
+  {
+    key: 'opensource',
+    name: 'Open Source Guild',
+    category: 'Engineering',
+    desc: 'First-PR onboarding, documentation jams, and public repository maintenance.',
+    activities: [
+      'Monthly first-pull-request mentorship hours for freshmen',
+      'Civic open-data mapping and accessibility sprints',
+      'Clean Git commit and issue-triage study groups',
+    ],
+    achievements: [
+      'Guided 35+ first-year students to verified public code contributions',
+      'Published open municipal dataset explorers',
+    ],
+  },
+  {
+    key: 'debate',
+    name: 'Rhetoric & Debate Forum',
+    category: 'Culture',
+    desc: 'Structured parliamentary debates, policy writing circles, and public speaking nights.',
+    activities: [
+      'Weekly British Parliamentary practice rounds',
+      'Executive brief clarity & persuasive speaking drills',
+      'Inter-campus policy and technology ethics symposiums',
+    ],
+    achievements: [
+      'Hosted 80+ participants at the Deccan Invitational',
+      'Created beginner speaker confidence workshops across cohorts',
+    ],
+  },
+  {
+    key: 'media',
+    name: 'Frame & Story Collective',
+    category: 'Media',
+    desc: 'Documentary film shoots, event recaps, sound design, and print archive curation.',
+    activities: [
+      'Dawn photography walks and natural-light composition clinics',
+      'Short documentary profiles capturing campus student projects',
+      'Archival event coverage and photo editing workflows',
+    ],
+    achievements: [
+      'Curated campus visual recap archives across major student showcases',
+      'Mentored 25+ newcomers in documentary visual storytelling',
+    ],
+  },
+  {
+    key: 'sports',
+    name: 'Athletics & Movement Club',
+    category: 'Wellness',
+    desc: 'Morning running clubs, inter-city badminton ladders, and weekend football leagues.',
+    activities: [
+      '6:30 AM group runs and warm-up mobility sessions',
+      'Monthly badminton and table-tennis ladder rankings',
+      'Weekend inter-cohort five-a-side football fixtures',
+    ],
+    achievements: [
+      'Sustained 70+ weekly active runners and court participants',
+      'Organized cross-cohort semester athletics meet',
+    ],
+  },
 ];
 
 const CAMPUS_CLUB_PREFIX: Record<string, string> = {
@@ -575,8 +930,23 @@ const CAMPUS_CLUB_PREFIX: Record<string, string> = {
 };
 
 const PRESIDENT_POOL = [
-  'Aarav Kulkarni', 'Sneha Verma', 'Raghav Menon', 'Kritika Rao',
-  'Prateek Joshi', 'Nandini Singh', 'Yashwant Deshpande', 'Divya Nair',
+  'Aarav Kulkarni',
+  'Sneha Verma',
+  'Raghav Menon',
+  'Kritika Rao',
+  'Prateek Joshi',
+  'Nandini Singh',
+  'Yashwant Deshpande',
+  'Divya Nair',
+];
+
+const MEMBER_NAMES_POOL = [
+  'Riya Deshmukh',
+  'Sarthak Jain',
+  'Ananya Pillai',
+  'Harshil Patel',
+  'Niharika Gupta',
+  'Vikram Sethi',
 ];
 
 export const CLUBS_DATA: ClubItem[] = (['bengaluru', 'noida', 'pune', 'lucknow'] as const).flatMap((campus, cIdx) =>
@@ -590,15 +960,32 @@ export const CLUBS_DATA: ClubItem[] = (['bengaluru', 'noida', 'pune', 'lucknow']
       verifiedGalleryRecaps * 20 +
       monthlyWorkLogs * 30 +
       attendanceMilestones * 25;
+    const presidentName = PRESIDENT_POOL[(cIdx * 2 + tIdx) % PRESIDENT_POOL.length];
+    const presidentCohort = tIdx % 2 === 0 ? ("Class of '28" as const) : ("Class of '29" as const);
     return {
       id: `club-${campus}-${tpl.key}`,
       name: `${tpl.name} (${CAMPUS_CLUB_PREFIX[campus]})`,
       campus,
       category: tpl.category,
       shortDescription: tpl.desc,
-      presidentName: PRESIDENT_POOL[(cIdx * 2 + tIdx) % PRESIDENT_POOL.length],
-      presidentCohort: tIdx % 2 === 0 ? "Class of '28" : "Class of '29",
+      presidentName,
+      presidentCohort,
       memberCount: 38 + ((cIdx * 11 + tIdx * 7) % 44),
+      activities: tpl.activities,
+      achievements: tpl.achievements,
+      featuredMembers: [
+        { name: presidentName, role: 'Club President', cohort: presidentCohort },
+        {
+          name: MEMBER_NAMES_POOL[(cIdx + tIdx) % MEMBER_NAMES_POOL.length],
+          role: 'Program & Events Lead',
+          cohort: "Class of '28",
+        },
+        {
+          name: MEMBER_NAMES_POOL[(cIdx + tIdx + 2) % MEMBER_NAMES_POOL.length],
+          role: 'Documentation & Community Lead',
+          cohort: "Class of '29",
+        },
+      ],
       approvedEvents,
       verifiedGalleryRecaps,
       monthlyWorkLogs,
@@ -613,8 +1000,8 @@ export const CLUBS_DATA: ClubItem[] = (['bengaluru', 'noida', 'pune', 'lucknow']
 
 /**
  * 24 Mentors across SOT, SOM & Core Leadership.
- * Notice: School of Healthcare leadership (including Dr. Satishpuri Gosavi) is completely excluded per PRD.
- * Profiles are formatted with exactly 3 scannable lines + verified-format LinkedIn action.
+ * School of Healthcare leadership is completely excluded.
+ * External LinkedIn links are omitted until verified individual profile URLs are supplied.
  */
 const MENTOR_SEEDS: Array<[string, string, string, string, 'SOT' | 'SOM' | 'Core Leadership', string, string]> = [
   ['Rohan Deshpande', 'Principal Software Mentor', 'Ex-Staff Engineer, Enterprise Cloud', 'M.Tech, Computer Science', 'SOT', 'Systems & Algorithms', 'Years 1–3'],
@@ -662,8 +1049,7 @@ export const MENTORS_DATA: MentorItem[] = MENTOR_SEEDS.map((seed, idx) => {
     campuses: idx < 6 ? ALL_CAMPUSES_ORDER : [primary, secondary],
     mentoredSubjects,
     yearsLabel,
-    linkedinUrl: 'https://www.linkedin.com',
-    bio: `Illustrative faculty profile representing PWIOI's ${school === 'Core Leadership' ? 'cross-campus leadership' : school} mentorship track in ${mentoredSubjects} (${yearsLabel}). Official verified biographies connect directly once the production API is linked.`,
+    bio: `Mentors PWIOI ${school === 'Core Leadership' ? 'cross-campus leadership' : school} cohorts in ${mentoredSubjects} (${yearsLabel}), guiding semester projects, written design reviews, and career readiness.`,
     isIllustrativeRecord: true,
   };
 });
@@ -762,7 +1148,7 @@ export const SEED_SUBMISSIONS: ClubSubmission[] = [
     venue: 'Floor 4 Glass Studio · Noida',
     attendeeCount: 54,
     summary: 'Deep dive into database write-ahead logs with live walkthroughs by second-year builders and 6 recap photos attached.',
-    proofUrl: 'https://drive.google.com/example-proof',
+    proofUrl: '',
     photoCount: 6,
     photoNames: ['session6-whiteboard.jpg', 'studio-group.jpg', 'notes-sheet.jpg', 'demo-1.jpg', 'demo-2.jpg', 'qa-round.jpg'],
     status: 'Submitted',
@@ -783,7 +1169,7 @@ export const SEED_SUBMISSIONS: ClubSubmission[] = [
     venue: 'Bengaluru Studio 3',
     attendeeCount: 42,
     summary: 'Completed two typography critiques, audited mobile contrast on the campus print zine, and curated 18 event archive frames.',
-    proofUrl: 'https://drive.google.com/example-log',
+    proofUrl: '',
     photoCount: 3,
     photoNames: ['zine-spread-1.jpg', 'critique-board.jpg', 'team-retro.jpg'],
     outcomes: '14 new first-year members published portfolio case studies.',
@@ -807,7 +1193,7 @@ export const SEED_SUBMISSIONS: ClubSubmission[] = [
     venue: 'Courtyard Seminar Hall · Pune',
     attendeeCount: 61,
     summary: 'Built open transit and public-park accessibility datasets across six Pune neighbourhoods with clean CSV documentation.',
-    proofUrl: 'https://github.com/example/pune-data-mapathon',
+    proofUrl: '',
     photoCount: 5,
     photoNames: ['opening.jpg', 'mapping-1.jpg', 'demo.jpg', 'prizes.jpg', 'group.jpg'],
     status: 'Published',

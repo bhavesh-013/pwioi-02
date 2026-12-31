@@ -48,7 +48,7 @@ export function MonographPortrait({
         <line x1="0" y1="170" x2="300" y2="170" stroke={palette.line} strokeWidth="0.5" opacity="0.4" />
       </svg>
 
-      <div className="relative z-10 flex items-center justify-between text-[11px] font-medium tracking-wider uppercase tabular-nums" style={{ color: palette.accent }}>
+      <div className="relative z-10 flex items-center justify-between text-[11.5px] font-medium capitalize tabular-nums" style={{ color: palette.accent }}>
         <span>{indexLabel}</span>
         <span>{campus}</span>
       </div>

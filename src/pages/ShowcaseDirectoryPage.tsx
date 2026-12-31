@@ -36,7 +36,7 @@ export function ShowcaseDirectoryPage() {
       school: s.school,
       cohort: s.cohort,
       summary: s.headlineAchievement,
-      meta: `${s.name} · Illustrative Record`,
+      meta: `${s.name} · ${s.school}`,
       tags: s.skills,
     }));
     return [...projectStories, ...internshipStories];
@@ -76,7 +76,7 @@ export function ShowcaseDirectoryPage() {
                 Work built in the open.
               </h1>
               <p className="text-[16px] leading-relaxed text-[var(--campus-body)] max-w-2xl">
-                Explore {PRD_BASELINES.projectsAndStartups} student projects and startups alongside active internship stories across all four campuses. Prototype entries are clearly labeled until connected to live APIs.
+                Explore {PRD_BASELINES.projectsAndStartups} student projects and startups alongside active internship stories across Bengaluru, Noida, Pune, and Lucknow.
               </p>
             </div>
             <div className="lg:col-span-4 lg:text-right text-[14px] text-[var(--campus-body)] tabular-nums">

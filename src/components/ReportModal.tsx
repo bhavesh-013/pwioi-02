@@ -25,7 +25,7 @@ export function ReportModal({ open, onClose, records }: ReportModalProps) {
         r.role,
         r.organization,
         r.skills.join('; '),
-        r.isIllustrativeRecord ? 'Illustrative Prototype Record' : 'Verified',
+        r.isIllustrativeRecord ? 'Sample Cohort Record' : 'Verified',
       ]);
     const csv = [header, ...rows]
       .map((line) => line.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(','))
@@ -34,7 +34,7 @@ export function ReportModal({ open, onClose, records }: ReportModalProps) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `pwioi-placement-report-prototype-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `pwioi-placement-report-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -53,14 +53,14 @@ export function ReportModal({ open, onClose, records }: ReportModalProps) {
       >
         <div className="flex items-start justify-between gap-4 border-b border-[var(--campus-border)] pb-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--campus-primary)]">
+            <p className="text-[13px] font-medium text-[var(--campus-primary)]">
               Reports Sheet
             </p>
-            <h2 className="font-display text-2xl font-semibold text-[var(--campus-ink)] mt-1">
+            <h2 className="font-display text-2xl font-bold text-[var(--campus-ink)] mt-1">
               PWIOI Outcomes Summary
             </h2>
             <p className="text-xs text-[var(--campus-body)] mt-1">
-              Baseline reference updated {PRD_BASELINES.reportsUpdatedAt} · Aggregate stats only (individual CTC omitted per privacy policy).
+              Updated {PRD_BASELINES.reportsUpdatedAt} · Aggregate outcomes only (individual compensation details remain private).
             </p>
           </div>
           <button
@@ -89,7 +89,7 @@ export function ReportModal({ open, onClose, records }: ReportModalProps) {
         </div>
 
         <p className="text-[13.5px] leading-relaxed text-[var(--campus-body)]">
-          Exporting currently filtered records ({records.length} rows). Note: individual names in this frontend build are labeled as illustrative prototype records until the live placement API is connected.
+          Exporting currently filtered records ({records.length} rows). Sample cohort records in this preview represent student outcomes across campuses.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-3">

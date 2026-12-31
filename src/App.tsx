@@ -12,6 +12,7 @@ import { HomePage } from './pages/HomePage';
 import { CampusesPage } from './pages/CampusesPage';
 import { CampusDetailPage } from './pages/CampusDetailPage';
 import { AcademicsPage } from './pages/AcademicsPage';
+import { CourseDetailPage } from './pages/CourseDetailPage';
 import { ShowcasePage } from './pages/ShowcasePage';
 import { StudentDetailPage } from './pages/StudentDetailPage';
 import { ShowcaseDirectoryPage } from './pages/ShowcaseDirectoryPage';
@@ -73,12 +74,14 @@ function AppShell() {
 
           {/* Events */}
           <Route path="/events" element={<EventsPage />} />
-          <Route path="/events/:id" element={<EventDetailPage />} />
+          <Route path="/events/:id" element={<EventDetailPage onOpenLightbox={openLightbox} />} />
 
           {/* Academics */}
           <Route path="/academics" element={<AcademicsPage />} />
           <Route path="/academics/soh" element={<Navigate to="/academics" replace />} />
+          <Route path="/academics/soh/*" element={<Navigate to="/academics" replace />} />
           <Route path="/academics/:school" element={<AcademicsPage />} />
+          <Route path="/academics/:school/:code" element={<CourseDetailPage />} />
 
           {/* Clubs */}
           <Route path="/clubs" element={<ClubsPage />} />

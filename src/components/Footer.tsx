@@ -53,7 +53,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-2 space-y-4">
-            <h3 className="text-xs font-semibold tracking-[0.06em] uppercase text-[#8BAAF5]">
+            <h3 className="text-[13px] font-semibold text-[#8BAAF5]">
               Explore
             </h3>
             <ul className="space-y-2.5">
@@ -71,7 +71,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-2 space-y-4">
-            <h3 className="text-xs font-semibold tracking-[0.06em] uppercase text-[#8BAAF5]">
+            <h3 className="text-[13px] font-semibold text-[#8BAAF5]">
               Campuses
             </h3>
             <ul className="space-y-2.5">
@@ -90,7 +90,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-4 space-y-4">
-            <h3 className="text-xs font-semibold tracking-[0.06em] uppercase text-[#8BAAF5]">
+            <h3 className="text-[13px] font-semibold text-[#8BAAF5]">
               Platform & Resources
             </h3>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -106,7 +106,7 @@ export function Footer() {
               ))}
             </ul>
             <p className="text-[12.5px] leading-relaxed text-[#9BB0D0] pt-2 border-t border-white/10">
-              Prototype Note: Institutional counts match the PRD baseline. Individual profile cards, feedback submissions, and generated documentary scenes are clearly marked illustrative data until connected to verified live APIs.
+              Sample cohort portfolios, faculty bios, and illustrative campus visuals across Bengaluru, Noida, Pune, and Lucknow. Interactive edits are saved locally in your browser.
             </p>
           </div>
         </div>

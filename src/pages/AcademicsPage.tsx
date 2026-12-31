@@ -190,14 +190,26 @@ export function AcademicsPage() {
                       ) : (
                         sem.modules.map((mod) => {
                           const linkedMentors = MENTORS_DATA.filter((m) => mod.mentorIds.includes(m.id));
+                          const courseHref = `/academics/${school.toLowerCase()}/${mod.code.toLowerCase()}`;
                           return (
                             <article key={mod.code} className="pt-6 border-t border-[var(--campus-border)] space-y-5">
                               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
                                 <div>
-                                  <span className="text-[12px] font-semibold text-[var(--campus-primary)] tabular-nums">{mod.code}</span>
-                                  <h3 className="type-card text-[21px] text-[var(--campus-ink)] mt-0.5">{mod.title}</h3>
+                                  <span className="text-[12px] font-semibold text-[var(--campus-primary)] tabular-nums">
+                                    {mod.code} · {mod.credits} Credits
+                                  </span>
+                                  <Link to={courseHref} className="block group">
+                                    <h3 className="type-card text-[21px] text-[var(--campus-ink)] group-hover:text-[var(--campus-primary)] transition-colors mt-0.5">
+                                      {mod.title}
+                                    </h3>
+                                  </Link>
                                 </div>
-                                <div className="text-[12.5px] text-[var(--campus-body)]">Tools: {mod.tools.join(' · ')}</div>
+                                <div className="flex items-center gap-4 text-[12.5px]">
+                                  <span className="text-[var(--campus-body)]">Tools: {mod.tools.join(' · ')}</span>
+                                  <Link to={courseHref} className="font-semibold text-[var(--campus-primary)] hover:underline whitespace-nowrap">
+                                    View Course →
+                                  </Link>
+                                </div>
                               </div>
 
                               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -226,15 +238,17 @@ export function AcademicsPage() {
                                       >
                                         {mentor.name}
                                       </Link>
-                                      <a
-                                        href={mentor.linkedinUrl}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        aria-label={`View LinkedIn profile of ${mentor.name}`}
-                                        className="text-[var(--campus-primary)]"
-                                      >
-                                        <ExternalLink className="w-3 h-3" />
-                                      </a>
+                                      {mentor.linkedinUrl && (
+                                        <a
+                                          href={mentor.linkedinUrl}
+                                          target="_blank"
+                                          rel="noreferrer"
+                                          aria-label={`View LinkedIn profile of ${mentor.name}`}
+                                          className="text-[var(--campus-primary)]"
+                                        >
+                                          <ExternalLink className="w-3 h-3" />
+                                        </a>
+                                      )}
                                     </span>
                                   ))}
                                 </div>

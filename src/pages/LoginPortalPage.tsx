@@ -1,5 +1,6 @@
 import { useState, FormEvent } from 'react';
 import { AlertCircle, CheckCircle2, RotateCcw, Shield, Upload } from 'lucide-react';
+import { Breadcrumbs } from '../components/Breadcrumbs';
 import { usePublishing } from '../context/PublishingContext';
 import { CityCampusId, DemoRole, SubmissionStatus, SubmissionType } from '../types';
 
@@ -112,7 +113,7 @@ export function LoginPortalPage() {
 
     setFeedbackBanner(
       submitNow
-        ? `Submitted "${created.title}" to the local prototype review queue. Switch to an Admin role above to test approval fan-out.`
+        ? `Submitted "${created.title}" to the local review queue. Switch to an Admin role above to preview approval publishing.`
         : `Saved draft "${created.title}" locally in browser storage.`
     );
     setTitle('');
@@ -137,7 +138,7 @@ export function LoginPortalPage() {
     }
     setFeedbackBanner(
       action === 'approve'
-        ? 'Approved (Prototype): Updated President Profile, Events, Campus Life, Gallery, and Club Leaderboard live.'
+        ? 'Approved: Updated President Profile, Events, Campus Life, Gallery, and Club Leaderboard locally.'
         : action === 'revise'
         ? 'Revision requested with feedback note logged in the audit trail.'
         : 'Submission rejected and archived (0 points awarded).'
@@ -148,12 +149,12 @@ export function LoginPortalPage() {
 
   return (
     <div className="bg-white">
-      {/* Prototype Disclosure Banner */}
+      {/* Preview Disclosure Banner */}
       <div className="bg-[#FFF8E6] border-b border-[#EAD9A7] text-[#5C4308]">
         <div className="editorial-container py-3 text-[13px] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <p>
-            <strong className="font-semibold">Interactive Prototype (No Production Backend Connected):</strong>{' '}
-            This view demonstrates the PRD in-account Club President workflow and Admin approval queue using local browser state. It does not perform production authentication or live publishing.
+            <strong className="font-semibold">Interactive Student & Club Portal Preview:</strong>{' '}
+            Demonstrates the in-account Club President workflow and Campus Admin review queue using local browser storage.
           </p>
           <button
             type="button"
@@ -161,7 +162,7 @@ export function LoginPortalPage() {
             className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold underline shrink-0 cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            Reset Prototype Data
+            Reset Demo Data
           </button>
         </div>
       </div>
@@ -169,9 +170,10 @@ export function LoginPortalPage() {
       {/* Header + Role Simulator */}
       <section className="section-space border-b border-[var(--campus-border)] bg-[var(--campus-bg-soft)] campus-transition">
         <div className="editorial-container space-y-6">
+          <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Student Login' }]} />
           <div className="space-y-2 max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--campus-primary)]">
-              Student Account · Role-Based Access Prototype
+            <p className="text-[13px] font-medium text-[var(--campus-primary)]">
+              Student Account · Role-Based Access
             </p>
             <h1 className="type-page-title text-[var(--campus-ink)]">
               One student account.
@@ -179,13 +181,13 @@ export function LoginPortalPage() {
               Built-in club publishing.
             </h1>
             <p className="text-[15px] text-[var(--campus-body)] leading-relaxed">
-              Per the PRD, there is no separate Club President dashboard. Assigning the <strong>Club President</strong> tag unlocks the inline <strong>Club Uploads</strong> tab inside the student account.
+              Assigning the <strong>Club President</strong> tag unlocks the inline <strong>Club Uploads</strong> tab inside the student account—removing manual chat workflows without requiring a separate app.
             </p>
           </div>
 
           <div className="pt-2 space-y-2">
-            <span className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--campus-body)]">
-              Preview Account Role (Demo Switcher)
+            <span className="text-[13px] font-medium text-[var(--campus-body)] block">
+              Switch Account Role
             </span>
             <div className="flex flex-wrap gap-2">
               {(['student', 'president', 'campus_admin', 'global_admin'] as DemoRole[]).map((role) => (

@@ -1,4 +1,4 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { useCampus } from '../context/CampusContext';
@@ -13,12 +13,32 @@ export function FeedbackPage() {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (activeCampus !== 'all') {
+      setCampus(activeCampus);
+    }
+  }, [activeCampus]);
+
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     setError(null);
     if (message.trim().length < 15) {
       setError('Please share at least a short sentence (15+ characters) so your feedback is actionable.');
       return;
+    }
+    try {
+      const key = 'pwioi_parent_feedback_v1';
+      const existingRaw = window.localStorage.getItem(key);
+      const existing = existingRaw ? (JSON.parse(existingRaw) as Array<unknown>) : [];
+      window.localStorage.setItem(
+        key,
+        JSON.stringify([
+          { campus, topic, rating, message: message.trim(), savedAt: new Date().toISOString() },
+          ...existing,
+        ])
+      );
+    } catch {
+      // Ignore storage errors
     }
     setSubmitted(true);
   };
@@ -39,7 +59,7 @@ export function FeedbackPage() {
                 Help us improve semester transparency, mentor credential clarity, and campus updates across Bengaluru, Noida, Pune, and Lucknow.
               </p>
               <p className="text-[13px] leading-relaxed text-[var(--campus-body)] pt-3 border-t border-[var(--campus-border)]">
-                Privacy notice: This prototype collects no personal contact details (name, email, or phone) and does not transmit form responses to an external server until an approved backend endpoint is connected.
+                Privacy notice: This form collects no personal contact details (name, email, or phone). Responses in this preview are saved locally in your browser rather than sent to a remote server.
               </p>
             </div>
 
@@ -49,10 +69,10 @@ export function FeedbackPage() {
                 <div className="p-8 bg-white border border-[var(--campus-border)] rounded-[4px] space-y-4">
                   <div className="flex items-center gap-3 text-[#35654A]">
                     <CheckCircle2 className="w-6 h-6 shrink-0" />
-                    <h2 className="type-card text-xl text-[var(--campus-ink)]">Thank you — recorded locally (prototype)</h2>
+                    <h2 className="type-card text-xl text-[var(--campus-ink)]">Thank you — feedback recorded</h2>
                   </div>
                   <p className="text-[14.5px] leading-relaxed text-[var(--campus-body)]">
-                    Your {rating}/5 rating for <span className="capitalize font-medium text-[var(--campus-ink)]">{campus}</span> on <em>{topic}</em> has been validated in this preview. Live submission will be enabled once the approved feedback backend is connected.
+                    Your {rating}/5 rating for <span className="capitalize font-medium text-[var(--campus-ink)]">{campus}</span> on <em>{topic}</em> has been saved in this browser.
                   </p>
                   <button
                     type="button"
@@ -142,7 +162,7 @@ export function FeedbackPage() {
                     className="h-[48px] px-6 rounded-[4px] text-[14px] font-medium text-white cursor-pointer"
                     style={{ backgroundColor: 'var(--campus-primary)' }}
                   >
-                    Preview Feedback Submission
+                    Submit Feedback
                   </button>
                 </form>
               )}

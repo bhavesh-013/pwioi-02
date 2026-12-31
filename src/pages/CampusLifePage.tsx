@@ -37,7 +37,7 @@ export function CampusLifePage() {
                 the syllabus.
               </h1>
               <p className="text-[16px] leading-relaxed text-[var(--campus-body)] max-w-lg">
-                Weekly demo nights, morning photography walks, debate circles, and peer study groups — automatically refreshed whenever club events pass review.
+                Weekly demo nights, morning photography walks, debate circles, and peer study groups across Bengaluru, Noida, Pune, and Lucknow.
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
                 <Link
@@ -99,7 +99,7 @@ export function CampusLifePage() {
               ))}
             </ul>
             <p className="text-[12px] text-[var(--campus-body)] pt-2">
-              Updated for 2026. Internal attendance links have been removed from public pages.
+              Updated for the 2026 academic cycle across all four campuses.
             </p>
           </aside>
         </div>
